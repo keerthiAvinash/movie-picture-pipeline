@@ -14,3 +14,9 @@ __pycache__/
 crash.log
 *.pem
 *.key
+
+# Terraform sensitive and generated files
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
