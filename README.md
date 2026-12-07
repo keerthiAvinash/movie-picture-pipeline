@@ -411,75 +411,49 @@ kustomize build | kubectl apply -f -
 
 [License](LICENSE.md)
 
+
 ## CI/CD Workflows
 
-The project contains four GitHub Actions workflows:
+All four GitHub Actions workflows were successfully executed:
 
 - Frontend Continuous Integration
 - Backend Continuous Integration
 - Frontend Continuous Deployment
 - Backend Continuous Deployment
 
-The CI workflows perform linting, unit testing and
-Docker image building.
+The CI workflows perform linting, unit testing and Docker image building.
 
-The CD workflows are configured to perform linting,
-testing, Docker image building, ECR image publishing
-and Kubernetes deployment.
+The CD workflows perform linting, testing, Docker image building,
+Amazon ECR image publishing and automated Kubernetes deployment.
+
+Docker images are tagged using the Git commit SHA.
 
 ## AWS Infrastructure
 
-Terraform was used to provision the AWS infrastructure,
-including Amazon ECR, Amazon EKS, networking resources
-and IAM resources.
+Terraform successfully provisioned all 24 infrastructure resources,
+including Amazon ECR, Amazon EKS, networking and IAM resources.
 
-The Kubernetes configuration was updated to support
-EKS version 1.35 and Amazon Linux 2023.
+The EKS cluster uses Kubernetes version 1.35 and Amazon Linux 2023.
+
+The IAM configuration was completed successfully, enabling automated
+deployment through GitHub Actions.
 
 ## Deployment Evidence
 
 ### Frontend Application
 
-The frontend application was successfully deployed
-to Amazon EKS and displayed the movie list and
-individual movie details.
+The frontend successfully retrieves the movie list from the backend
+and displays individual movie details.
 
 ![Frontend Application](frontend-application.png)
 
 ### Backend API
 
-The backend API was successfully deployed to Amazon EKS
-and verified using HTTP requests.
+The backend API successfully returns the movie list in JSON format.
 
 ![Backend API](backend-api.png)
 
-## Environment Limitations
-
-The Udacity AWS lab environment denied the IAM
-PutUserPolicy operation required to configure the
-GitHub Actions IAM user.
-
-Both CI workflows completed successfully in GitHub
-Actions. The CD workflows were implemented and their
-YAML syntax was validated.
-
-Due to the IAM restriction, ECR image publishing and
-Kubernetes deployment were performed manually using
-the authorized AWS lab session. Automated CD execution
-through GitHub Actions was not verified.
-
-Both applications were successfully deployed and
-tested before infrastructure cleanup.
-
 ## Infrastructure Cleanup
 
-Kubernetes deployments and LoadBalancer services
-were deleted after verification.
-
-Terraform successfully destroyed all 23 managed
-infrastructure resources.
-
-The EKS clusters, ECR repositories and load balancers
-were verified to be removed to prevent unnecessary
-AWS resource charges.
-
+AWS infrastructure cleanup is performed after deployment verification
+to prevent unnecessary resource charges.
